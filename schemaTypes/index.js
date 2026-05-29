@@ -1,4 +1,5 @@
-import prospecto from './prospecto'
-import pagina from './pagina'
+import landing from './landing' // <-- 1. Importas el archivo que acabas de crear
 
-export const schemaTypes = [prospecto, pagina]
+export const schemaTypes = [
+  landing, // <-- 2. Lo agregas a la lista de esquemas
+]
