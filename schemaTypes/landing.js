@@ -4,7 +4,7 @@ export default {
   title: '🎯 Landing Inversión',
   groups: [
     { name: 'textos', title: '📝 Textos Principales' },
-    { name: 'ventajas', title: '✅ Beneficios' },
+    { name: 'ventajas', title: '✅ Ventajas y Desventajas' },
     { name: 'testimonios', title: '⭐ Testimonios' },
     { name: 'faq', title: '❓ Preguntas Frecuentes' },
     { name: 'multimedia', title: '🖼️ Multimedia' },
@@ -12,13 +12,16 @@ export default {
   ],
   fields: [
     { name: 'tituloPrincipal', type: 'string', title: 'Título Principal', group: 'textos' },
-    { name: 'descripcion', type: 'text', title: 'Sobre mí', group: 'textos', rows: 3 },
+    { name: 'descripcion', type: 'text', title: 'Sobre mí / Introducción', group: 'textos', rows: 4 },
     { name: 'textoFooter', type: 'string', title: 'Texto Footer', group: 'textos' },
     { 
       name: 'fotoPerfil', type: 'image', title: 'Foto del Mentor', group: 'multimedia', options: { hotspot: true },
       fields: [{ name: 'alt', type: 'string', title: 'Texto Alternativo (SEO)' }]
     },
-    { name: 'ventajas', type: 'array', title: 'Beneficios', group: 'ventajas', of: [{ type: 'string' }] },
+    { name: 'ventajas', type: 'array', title: '¿Qué ventajas obtendrás?', group: 'ventajas', of: [{ type: 'string' }] },
+    // --- NUEVO: LO QUE ELIMINAS ---
+    { name: 'loQueEliminas', type: 'array', title: 'Lo que eliminas al trabajar conmigo', group: 'ventajas', of: [{ type: 'string' }] },
+    
     {
       name: 'testimonios', type: 'array', title: 'Testimonios', group: 'testimonios',
       of: [
