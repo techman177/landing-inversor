@@ -5,90 +5,38 @@ export default {
   groups: [
     { name: 'textos', title: '📝 Textos Principales' },
     { name: 'ventajas', title: '✅ Beneficios' },
+    { name: 'testimonios', title: '⭐ Testimonios' },
+    { name: 'faq', title: '❓ Preguntas Frecuentes' },
     { name: 'multimedia', title: '🖼️ Multimedia' },
-    { name: 'enlaces', title: '🔗 Enlaces y Redes' },
+    { name: 'enlaces', title: '🔗 Enlaces y Legales' },
   ],
   fields: [
-    {
-      name: 'tituloPrincipal',
-      type: 'string',
-      title: 'Título Principal',
-      group: 'textos',
-      description: 'El título grande que engancha al usuario.'
+    { name: 'tituloPrincipal', type: 'string', title: 'Título Principal', group: 'textos' },
+    { name: 'descripcion', type: 'text', title: 'Sobre mí', group: 'textos', rows: 3 },
+    { name: 'textoFooter', type: 'string', title: 'Texto Footer', group: 'textos' },
+    { 
+      name: 'fotoPerfil', type: 'image', title: 'Foto del Mentor', group: 'multimedia', options: { hotspot: true },
+      fields: [{ name: 'alt', type: 'string', title: 'Texto Alternativo (SEO)' }]
     },
+    { name: 'ventajas', type: 'array', title: 'Beneficios', group: 'ventajas', of: [{ type: 'string' }] },
     {
-      name: 'descripcion',
-      type: 'text',
-      title: 'Párrafo de Introducción',
-      group: 'textos',
-      rows: 3,
-      description: 'Subtítulo o texto que acompaña al título.'
-    },
-    {
-      name: 'textoFooter',
-      type: 'string',
-      title: 'Texto del Pie de Página (Footer)',
-      group: 'textos',
-      description: 'Ej: codemagnum. Todos los derechos reservados.'
-    },
-    {
-      name: 'fotoPerfil',
-      type: 'image',
-      title: 'Foto del Mentor',
-      group: 'multimedia',
-      options: { hotspot: true },
-      fields: [
-        {
-          name: 'alt',
-          type: 'string',
-          title: 'Texto Alternativo (SEO)',
-          options: { isHighlighted: true }
-        }
+      name: 'testimonios', type: 'array', title: 'Testimonios', group: 'testimonios',
+      of: [
+        { type: 'object', fields: [{ name: 'texto', type: 'text', title: 'Testimonio' }, { name: 'autor', type: 'string', title: 'Nombre' }, { name: 'pais', type: 'string', title: 'País' }] }
       ]
     },
     {
-      name: 'ventajas',
-      type: 'array',
-      title: 'Lista de Beneficios',
-      group: 'ventajas',
-      of: [{ type: 'string' }]
+      name: 'faqs', type: 'array', title: 'Preguntas Frecuentes', group: 'faq',
+      of: [
+        { type: 'object', fields: [{ name: 'pregunta', type: 'string', title: 'Pregunta' }, { name: 'respuesta', type: 'text', title: 'Respuesta' }] }
+      ]
     },
-    {
-      name: 'enlaceWhatsApp',
-      type: 'url',
-      title: 'WhatsApp (Botón Principal)',
-      group: 'enlaces'
-    },
-    {
-      name: 'linkInstagram',
-      type: 'url',
-      title: 'Instagram',
-      group: 'enlaces'
-    },
-    {
-      name: 'linkYouTube',
-      type: 'url',
-      title: 'YouTube',
-      group: 'enlaces'
-    },
-    {
-      name: 'linkTikTok',
-      type: 'url',
-      title: 'TikTok',
-      group: 'enlaces'
-    },
-    {
-      name: 'linkFacebook',
-      type: 'url',
-      title: 'Facebook',
-      group: 'enlaces'
-    }
-  ],
-  preview: {
-    select: {
-      title: 'tituloPrincipal',
-      subtitle: 'descripcion',
-      media: 'fotoPerfil'
-    }
-  }
+    { name: 'enlaceWhatsApp', type: 'url', title: 'WhatsApp (Botón)', group: 'enlaces' },
+    { name: 'linkInstagram', type: 'url', title: 'Instagram', group: 'enlaces' },
+    { name: 'linkYouTube', type: 'url', title: 'YouTube', group: 'enlaces' },
+    { name: 'linkTikTok', type: 'url', title: 'TikTok', group: 'enlaces' },
+    { name: 'linkFacebook', type: 'url', title: 'Facebook', group: 'enlaces' },
+    { name: 'politicaPrivacidad', type: 'text', title: 'Política de Privacidad', group: 'enlaces' },
+    { name: 'terminosCondiciones', type: 'text', title: 'Términos y Condiciones', group: 'enlaces' }
+  ]
 }
